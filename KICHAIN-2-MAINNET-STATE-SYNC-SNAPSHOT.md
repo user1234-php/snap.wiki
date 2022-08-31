@@ -1,23 +1,18 @@
-# KICHAIN-2 MAINNET STATE-SYNC SNAPSHOT
-
 PEERS="df7cb8245b5bc33286fef89ce32857079d73175b@167.235.51.156:26656"
 SNAP_RPC="http://167.235.51.156:26657"
-
-
-
 
 LATEST_HEIGHT=$(curl -s $SNAP_RPC/block | jq -r .result.block.header.height) &&
 BLOCK_HEIGHT=$((LATEST_HEIGHT - 1000)) &&
 TRUST_HASH=$(curl -s "$SNAP_RPC/block?height=$BLOCK_HEIGHT" | jq -r .result.block_id.hash)
 
-# check
+### # check
 echo $LATEST_HEIGHT $BLOCK_HEIGHT $TRUST_HASH
 
-# if OUTPUT ok! - do next
+### # if OUTPUT ok! - do next
 
 sudo systemctl stop kichaind && kid tendermint unsafe-reset-all
 
-# download addrbook
+### # download addrbook
 wget -O $HOME/.kid/config/addrbook.json "https://github.com/user1234-php/kichain/raw/main/addrbook.json"
 
 sed -i.bak -e "s/^persistent_peers *=.*/persistent_peers = \"$PEERS\"/" $HOME/.kid/config/config.toml
